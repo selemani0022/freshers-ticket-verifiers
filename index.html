@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Freshers Party Ticket Verification</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background-color: #f0f8ff;
+            padding: 20px;
+        }
+        .container {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            max-width: 500px;
+            margin: 0 auto;
+        }
+        h1 {
+            color: #2c3e50;
+        }
+        .valid {
+            color: green;
+            font-weight: bold;
+        }
+        .invalid {
+            color: red;
+            font-weight: bold;
+        }
+        .logo {
+            width: 100px;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <img src="https://via.placeholder.com/100x100" alt="Event Logo" class="logo">
+        <h1>Freshers Party 2025</h1>
+        <p>Scan your ticket QR code for verification</p>
+        
+        <div id="verification-result">
+            <!-- Hapa tutaonyesha matokeo ya verification -->
+        </div>
+    </div>
+
+    <script>
+        // Ufunguo wa siri (Badilisha hii kwa neno lako la siri)
+        const SECRET_KEY = "Freshers2025Vv"; 
+
+        // Kuangalia URL kama ina ufunguo sahihi
+        function checkTicketValidity() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const ticketKey = urlParams.get('key');
+            const resultDiv = document.getElementById('verification-result');
+
+            if (ticketKey === SECRET_KEY) {
+                resultDiv.innerHTML = `<p class="valid">✅ Tiketi Halali! Karibu kwenye Freshers Party!</p>`;
+            } else {
+                resultDiv.innerHTML = `<p class="invalid">❌ Tiketi Si Halali! Tafadhali wasiliana na usimamizi.</p>`;
+            }
+        }
+
+        // Kuangalia mara moja ukisha-load page
+        window.onload = checkTicketValidity;
+    </script>
+</body>
+</html>
